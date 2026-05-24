@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For my seaman 💖</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#ffd6e7;
+      overflow:hidden;
+    }
+
+    .container{
+      text-align:center;
+    }
+
+    .photo{
+      width:220px;
+      border-radius:20px;
+      margin-bottom:20px;
+      animation: float 2s infinite ease-in-out;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    h1{
+      color:#d10068;
+      margin-bottom:25px;
+      font-size:35px;
+    }
+
+    .buttons{
+      position:relative;
+      width:100%;
+      height:300px;
+    }
+
+    button{
+      border:none;
+      padding:15px 35px;
+      border-radius:50px;
+      font-size:22px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn{
+      background:#ff4f93;
+      color:white;
+      position:relative;
+      z-index:2;
+    }
+
+    #noBtn{
+      background:white;
+      color:#444;
+      position:absolute;
+      left:60%;
+      top:0;
+      z-index:3;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <img
+      class="photo"
+      src="Gambar.jpg"
+      alt="photo"
+    >
+
+    <h1>" Will you be my forever harbor?💖"</h1>
+
+    <div class="buttons">
+
+      <button id="yesBtn">
+        Yes 💕
+      </button>
+
+      <button id="noBtn">
+        No 😭
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let yesSize = 22;
+
+    noBtn.addEventListener("click", () => {
+
+      yesSize += 12;
+
+      yesBtn.style.fontSize =
+      yesSize + "px";
+
+      yesBtn.style.padding =
+      `${yesSize/2}px ${yesSize}px`;
+
+      const randomX =
+      Math.random() *
+      (window.innerWidth - 150);
+
+      const randomY =
+      Math.random() *
+      (window.innerHeight - 150);
+
+      noBtn.style.left =
+      randomX + "px";
+
+      noBtn.style.top =
+      randomY + "px";
+
+      // background color change
+      const colors = [
+        "#ffd6e7",
+        "#ffe4ec",
+        "#ffc2d1",
+        "#ffd9ec",
+        "#ffeaea"
+      ];
+
+      const randomColor =
+      colors[Math.floor(
+        Math.random() * colors.length
+      )];
+
+      document.body.style.background =
+      randomColor;
+
+    });
+
+    yesBtn.addEventListener("click", () => {
+
+      document.body.innerHTML = `
+
+      <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:#ffd6e7;
+        text-align:center;
+      ">
+
+      <img
+        src='Gambar.jpg'
+        style='
+          width:260px;
+          border-radius:25px;
+          margin-bottom:25px;
+          box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        '
+      >
+
+      <h1 style='
+        font-size:70px;
+        color:#ff0077;
+      '>
+        YAYYYYY 💖
+      </h1>
+
+      <p style='
+        font-size:38px;
+        color:#d10068;
+        margin-top:15px;
+      '>
+        I LOVE YOUUU 😭💕
+      </p>
+
+      </div>
+
+      `;
+
+    });
+
+  </script>
+
+</body>
+</html>
